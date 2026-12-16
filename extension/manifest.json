@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Memory Bridge",
+  "name": "Thread Hop",
   "version": "1.0.0",
   "description": "Keep one private memory for all your AI chats. Save facts once and insert them wherever you chat. No account, no server.",
   "icons": {
@@ -13,7 +13,7 @@
   "background": { "service_worker": "background.js" },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Memory Bridge",
+    "default_title": "Thread Hop",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

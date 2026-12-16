@@ -1,4 +1,4 @@
-# Contributing to Memory Bridge
+# Contributing to Thread Hop
 
 Thanks for helping. The most useful contributions are fixes for sites whose pages changed, new site support, and bug reports.
 

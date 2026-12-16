@@ -1,16 +1,16 @@
-# Chrome Web Store listing: Memory Bridge
+# Chrome Web Store listing: Thread Hop
 
 Fill these into the developer dashboard. Check each item against Google's current requirements before submitting; the dashboard wording and limits change.
 
 ## Basics
-- **Name:** Memory Bridge
+- **Name:** Thread Hop
 - **Category:** Productivity
 - **Language:** English
 - **Summary (max 132 characters, taken from the manifest description):**
   Keep one private memory for all your AI chats. Save facts once and insert them wherever you chat. No account, no server.
 
 ## Detailed description
-Memory Bridge keeps one private memory you can bring to any AI chat.
+Thread Hop keeps one private memory you can bring to any AI chat.
 
 Tired of re-explaining who you are, what you work on and how you like answers? Save it once, then insert only what you need with one click, on any supported site.
 
@@ -31,15 +31,15 @@ PRIVATE BY DESIGN
 WORKS WITH
 ChatGPT, Claude, Gemini, Perplexity and Microsoft Copilot. [Add DeepSeek, Z.ai and Qwen only after testing each one.]
 
-Memory Bridge is an independent tool and is not affiliated with, endorsed by or sponsored by any of these services. Names are used only to say which sites it works with.
+Thread Hop is an independent tool and is not affiliated with, endorsed by or sponsored by any of these services. Names are used only to say which sites it works with.
 
 ## Single purpose statement
 Store notes the user writes and insert them into the chat box of supported AI websites.
 
 ## Permission justifications
 - **storage:** keeps the user's memories, folders and settings in local extension storage.
-- **contextMenus:** adds a right-click item, "Save selection to Memory Bridge".
-- **Host access (content script on the listed chat sites):** shows the Memory Bridge button, inserts memories into the chat box on request, reads the chat box text when the user clicks "Save typed text", reads the user's current text selection when they choose to import it, and, only if the user turns on auto-capture, reads the messages the user sends.
+- **contextMenus:** adds a right-click item, "Save selection to Thread Hop".
+- **Host access (content script on the listed chat sites):** shows the Thread Hop button, inserts memories into the chat box on request, reads the chat box text when the user clicks "Save typed text", reads the user's current text selection when they choose to import it, and, only if the user turns on auto-capture, reads the messages the user sends.
 - **Background service worker:** creates the context menu and opens the full-page memory manager.
 - **Remote code:** none. All code is in the package.
 
@@ -56,6 +56,6 @@ Answer according to the dashboard's current definitions and confirm each one:
 
 ## Notes for the reviewer (test instructions)
 1. Install and click the toolbar icon. Add a memory in the Memories tab.
-2. Open a supported chat site (login required by that site). Click the Memory Bridge button at the bottom right and choose "Choose memories to insert…".
+2. Open a supported chat site (login required by that site). Click the Thread Hop button at the bottom right and choose "Choose memories to insert…".
 3. Tick a memory and press "Insert selected". It appears in the chat box and nothing is sent until the user presses send.
 4. Auto-capture is off by default. Turn it on in the popup under Settings to test.

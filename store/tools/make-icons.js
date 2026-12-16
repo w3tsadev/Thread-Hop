@@ -1,5 +1,5 @@
 // Generates the extension's PNG icons with no dependencies: node store/tools/make-icons.js
-// Draws the Memory Bridge mark (two dots joined by a bar on a dark rounded tile) with 4x4 anti-aliasing.
+// Draws the Thread Hop mark (two dots joined by a bar on a dark rounded tile) with 4x4 anti-aliasing.
 const zlib = require("zlib");
 const fs = require("fs");
 const path = require("path");

@@ -4,7 +4,7 @@ importScripts("storage.js");
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: "mb-save",
-    title: "Save selection to Memory Bridge",
+    title: "Save selection to Thread Hop",
     contexts: ["selection"],
   });
 });

@@ -1,16 +1,16 @@
-# Memory Bridge Privacy Policy
+# Thread Hop Privacy Policy
 
 Last updated: 2026-12-15
 
-Memory Bridge is a browser extension that keeps a personal list of notes ("memories") on your device and lets you insert them into AI chat websites. This policy explains what it handles.
+Thread Hop is a browser extension that keeps a personal list of notes ("memories") on your device and lets you insert them into AI chat websites. This policy explains what it handles.
 
-## What Memory Bridge stores
+## What Thread Hop stores
 - **Memories you create:** text you type into the extension, text you choose to save from a chat box, text you select and import, and (only if you turn it on) sentences the extension detects in messages you send.
 - **Your folders and settings:** folder names, pinned items and your auto-capture setting.
 
 All of this is stored in your browser's local extension storage on your own computer.
 
-## What Memory Bridge does not do
+## What Thread Hop does not do
 - It does not send your memories, messages or any other data to us or to any third party.
 - It has no servers, accounts, analytics, advertising or tracking.
 - It does not sell or share data.
@@ -21,8 +21,8 @@ Only when you choose to insert memories into a chat. The text is placed in that 
 
 ## Permissions
 - **Storage:** to keep your memories on your device.
-- **Context menu:** to offer "Save selection to Memory Bridge".
-- **Access to supported chat websites:** to show the Memory Bridge button, read or fill the chat box when you ask it to, and read the text you select when you import it.
+- **Context menu:** to offer "Save selection to Thread Hop".
+- **Access to supported chat websites:** to show the Thread Hop button, read or fill the chat box when you ask it to, and read the text you select when you import it.
 
 ## Your control
 - Delete any memory or folder in the extension at any time, or use "Delete all memories".
@@ -30,7 +30,7 @@ Only when you choose to insert memories into a chat. The text is placed in that 
 - Removing the extension deletes its stored data from your browser.
 
 ## Children
-Memory Bridge is not directed at children under 13.
+Thread Hop is not directed at children under 13.
 
 ## Changes
 If this policy changes, the date above will change and the new version will be published at the same address.

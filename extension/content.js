@@ -134,7 +134,7 @@
   const scanTimer = setInterval(() => {
     // After the extension is reloaded, this old script is orphaned: stop it instead of erroring.
     if (!chrome.runtime || !chrome.runtime.id) return clearInterval(scanTimer);
-    scanMessages().catch(() => {});
+    scanMessages().catch(() => { });
   }, 2500);
 
   // ---------- floating widget (shadow DOM so site CSS can't affect it) ----------
@@ -205,7 +205,7 @@
         <div class="sep"></div>
         <button id="open" class="mi">Open my memories ↗</button>
       </div>
-      <button id="fab" class="fab" title="Memory Bridge">
+      <button id="fab" class="fab" title="Thread Hop">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--on-accent)">
           <path d="M7 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           <circle cx="6.5" cy="12" r="3" fill="currentColor"/><circle cx="17.5" cy="12" r="3" fill="currentColor"/>
@@ -249,7 +249,7 @@
 
   $("fab").onclick = () => {
     wrap.classList.toggle("open");
-    fillSaveCats().catch(() => {});
+    fillSaveCats().catch(() => { });
   };
 
   // ---------- picker: choose individual memories or whole folders ----------

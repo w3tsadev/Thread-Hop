@@ -1,4 +1,4 @@
-# Memory Bridge
+# Thread Hop
 
 One local memory for all your free AI chats. Save facts once, insert them into any supported site with one click.
 
@@ -24,10 +24,10 @@ Supported: ChatGPT, Claude, Gemini, Perplexity, Copilot, plus DeepSeek (chat.dee
 - **Add memories:** click the toolbar icon, type a fact, press *Add memory*. Pin important ones (★) so they insert first.
 - **Insert everything:** on any chat site, click 🧠 Memory → *Insert all*. A context block is placed at the start of your chat box.
 - **Insert only some:** 🧠 Memory → *Choose memories to insert…* opens a picker. Tick individual memories, or tick a folder to select everything in it and its sub-folders, then press *Insert selected*. Use the search box to filter.
-- **Project memory:** create a top-level folder named after the project (for example "Memory Bridge") in the popup under *Manage categories (folders)*, and file the project's memories in it. Tick that folder in the picker to insert the whole project.
+- **Project memory:** create a top-level folder named after the project (for example "Thread Hop") in the popup under *Manage categories (folders)*, and file the project's memories in it. Tick that folder in the picker to insert the whole project.
 - **Save into a folder:** the dropdown under *Save typed text as memory* chooses the folder. Leave it on "auto folder" to let the extension guess.
 - **Save typed text:** type in the chat box, then 🧠 Memory → *Save typed text as memory*.
-- **Right-click** any selected text on any page → *Save selection to Memory Bridge*.
+- **Right-click** any selected text on any page → *Save selection to Thread Hop*.
 - **Auto-capture:** messages you send that look like personal facts ("I'm a ...", "I prefer ...", "remember that ...") are saved automatically. Turn this off in the popup. Existing chat history is never bulk-imported.
 - **Export / Import** JSON to back up or move between browsers.
 

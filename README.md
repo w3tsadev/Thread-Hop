@@ -1,4 +1,4 @@
-# Memory Bridge
+# Thread Hop
 
 One private memory for all your AI chats. Save facts, preferences and project notes once, then insert exactly what you need into ChatGPT, Claude, Gemini, Perplexity and other chat sites. No account, no server, nothing leaves your device.
 
@@ -33,7 +33,7 @@ Memories are stored in your browser's local extension storage. The extension mak
 Contributions are welcome, especially fixes when a chat site changes its page. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Not affiliated
-Memory Bridge is an independent project and is not affiliated with, endorsed by or sponsored by OpenAI, Anthropic, Google, Perplexity, Microsoft, DeepSeek, Z.ai or Alibaba. Names are used only to say which sites it works with.
+Thread Hop is an independent project and is not affiliated with, endorsed by or sponsored by OpenAI, Anthropic, Google, Perplexity, Microsoft, DeepSeek, Z.ai or Alibaba. Names are used only to say which sites it works with.
 
 ## License
 [MIT](LICENSE)
