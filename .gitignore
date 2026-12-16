@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+# Built upload packages are generated, not committed
+store/*.zip
+# Local tool settings
+.claude/

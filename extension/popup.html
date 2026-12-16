@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory Bridge</title>
+<style>
+  :root{
+    --bg:#ffffff; --surface:#f7f7f5; --card:#ffffff; --border:#e7e6e1;
+    --text:#161615; --muted:#73726c; --accent:#161615; --on-accent:#ffffff; --accent-weak:#efeee9;
+    --danger:#c2362b; --danger-weak:#fbeceb; --pin:#b7791f; --pin-weak:#faf5e8;
+    --radius:10px; color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#121211; --surface:#1a1a18; --card:#161615; --border:#2a2a27;
+      --text:#ececea; --muted:#9a9993; --accent:#ececea; --on-accent:#121211; --accent-weak:#242422;
+      --danger:#f0766b; --danger-weak:#2e1b19; --pin:#e0a84a; --pin-weak:#262216;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{background:var(--bg)}
+  body{width:380px;margin:0 auto;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg)}
+  @media (min-width:700px){body{width:560px}}
+
+  header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .brand{flex:1;font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .pill{background:var(--accent-weak);color:var(--text);border-radius:999px;padding:2px 9px;font-weight:600;font-size:12px}
+  .tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--border)}
+  .tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px;color:var(--muted);font:inherit;cursor:pointer}
+  .tab:hover{color:var(--text)}
+  .tab.active{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+  main{padding:12px 14px 14px}
+
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px}
+  .row{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .row:first-child{margin-top:0}
+  .grow{flex:1;min-width:0}
+  h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  p{margin:6px 0;color:var(--muted)}
+  .status{color:var(--muted);font-size:12px}
+
+  textarea,select,input[type=text]{width:100%;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 9px}
+  textarea{resize:vertical;min-height:58px}
+  select{width:auto;max-width:170px;padding:6px 8px;text-overflow:ellipsis}
+  textarea:focus,select:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+
+  .btn{font:inherit;cursor:pointer;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 11px}
+  .btn:hover{background:var(--surface)}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+  .btn.pri:hover{filter:brightness(1.08)}
+  .btn.danger{color:var(--danger);border-color:var(--danger);background:var(--danger-weak)}
+  .icon{display:inline-grid;place-items:center;width:26px;height:26px;border:0;border-radius:7px;background:none;color:var(--muted);font:inherit;cursor:pointer;text-decoration:none}
+  .icon:hover{background:var(--surface);color:var(--text)}
+
+  .tools{display:flex;gap:6px;margin:12px 0 8px}
+  .tools input{flex:1}
+  .tools select{flex:0 0 140px;width:140px} /* fixed width so a long folder name can't stretch it */
+  #list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;padding-right:2px}
+  .item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+  .item.pinned{border-color:var(--pin);background:var(--pin-weak)}
+  .item .t{word-break:break-word}
+  .meta{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .chip{width:auto;max-width:150px;padding:2px 6px;font-size:12px;border:0;border-radius:999px;background:var(--accent-weak);color:var(--text)}
+  .info{flex:1;min-width:0;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item.pinned .pin{color:var(--pin)}
+  .empty{padding:22px 10px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:10px}
+
+  .frow{display:flex;align-items:center;gap:6px;padding:5px 2px;border-bottom:1px solid var(--border)}
+  .frow:last-child{border-bottom:0}
+  .fname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .frow input[type=text]{flex:1;min-width:60px;padding:4px 7px}
+  #catList{margin-bottom:10px}
+
+  .setting{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .setting b{display:block}
+  .setting span.sub{color:var(--muted);font-size:12px}
+  .switch{position:relative;flex:none;width:38px;height:22px}
+  .switch input{position:absolute;inset:0;z-index:1;margin:0;opacity:0;cursor:pointer}
+  .switch .track{position:absolute;inset:0;border-radius:999px;background:var(--border);transition:background .15s}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+  .switch input:checked+.track{background:var(--accent)}
+  .switch input:checked+.track::after{transform:translateX(16px);background:var(--on-accent)}
+
+  details{margin-top:10px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--card)}
+  summary{cursor:pointer;font-weight:600}
+  code{font-size:11px;word-break:break-all}
+  .danger-zone{margin-top:12px;border:1px solid var(--danger);border-radius:var(--radius);padding:10px}
+  .danger-zone h3{color:var(--danger)}
+  footer{padding:0 14px 12px;color:var(--muted);font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+    <rect width="24" height="24" rx="7" style="fill:var(--accent)"/>
+    <path d="M8 12H16" style="stroke:var(--on-accent)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="7.5" cy="12" r="2.6" style="fill:var(--on-accent)"/>
+    <circle cx="16.5" cy="12" r="2.6" style="fill:var(--on-accent)"/>
+  </svg>
+  <div class="brand">Memory Bridge</div>
+  <span class="pill" id="count" title="Total memories">0</span>
+  <a class="icon" href="popup.html" target="_blank" title="Open in a full tab">↗</a>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" data-tab="memories" role="tab">Memories</button>
+  <button class="tab" data-tab="folders" role="tab">Folders</button>
+  <button class="tab" data-tab="import" role="tab">Import</button>
+  <button class="tab" data-tab="settings" role="tab">Settings</button>
+</nav>
+
+<main>
+  <section data-panel="memories">
+    <div class="card">
+      <textarea id="new" placeholder="Add a fact, e.g. I'm a backend engineer. I prefer concise answers."></textarea>
+      <div class="row">
+        <select id="cat" title="Folder (Auto = guessed from the wording)"></select>
+        <span class="grow"></span>
+        <button class="btn pri" id="add">Add memory</button>
+      </div>
+    </div>
+    <div class="tools">
+      <input id="search" type="text" placeholder="Search memories">
+      <select id="filter" title="Filter by folder"></select>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section data-panel="folders" hidden>
+    <div class="card">
+      <h3>Your folders</h3>
+      <div id="catList"></div>
+      <div class="row">
+        <input id="newCat" type="text" class="grow" placeholder="New folder, e.g. Work">
+        <select id="newCatParent" title="Create inside…"></select>
+        <button class="btn pri" id="addCat">Create</button>
+      </div>
+      <p>Pick a parent to create a folder inside another. Use ✎ to rename or move a folder. Deleting a folder moves its memories and sub-folders up one level (to "Other" if it has no parent). Nothing is lost.</p>
+    </div>
+  </section>
+
+  <section data-panel="import" hidden>
+    <div class="card">
+      <h3>Import from another AI</h3>
+      <p>Open the other AI's memory page, select the text, then use the button below. Or paste it here, one memory per line.</p>
+      <textarea id="importText" placeholder="- I prefer concise answers&#10;- I work in TypeScript"></textarea>
+      <div class="row">
+        <button class="btn pri" id="importBtn">Import pasted lines</button>
+        <button class="btn" id="importTab">Import selection from current tab</button>
+      </div>
+      <div class="row"><span class="status" id="importMsg"></span></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h3>Backup</h3>
+      <div class="row">
+        <button class="btn" id="export">Export JSON</button>
+        <button class="btn" id="import">Import JSON</button>
+        <input type="file" id="file" accept="application/json" hidden>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="settings" hidden>
+    <div class="card">
+      <div class="setting">
+        <div><b>Auto-capture</b><span class="sub">Save facts from messages I send</span></div>
+        <label class="switch"><input type="checkbox" id="auto"><span class="track"></span></label>
+      </div>
+    </div>
+    <details>
+      <summary>How auto-capture works</summary>
+      <p>While a chat page is open, it reads messages <b>you</b> send and saves sentences that look like lasting facts, such as "I'm a…", "my name is…", "I prefer…", "remember that…", "always…", "never…". It is simple pattern matching, not AI, so it can miss facts or save noise. Review the list and delete anything wrong with ✕. Old chat history is never imported.</p>
+    </details>
+    <details>
+      <summary>Where is my data stored?</summary>
+      <p>In this browser profile's extension storage on your computer (macOS: <code>~/Library/Application Support/Google/Chrome/&lt;Profile&gt;/Local Extension Settings/&lt;extension id&gt;/</code>). Nothing is sent anywhere. Use <b>Export JSON</b> for a readable copy.</p>
+    </details>
+    <div class="danger-zone">
+      <h3>Danger zone</h3>
+      <p><b>Delete all</b> removes the list from extension storage, though the browser may keep stale bytes in its database files until its own cleanup. Removing the extension deletes the whole folder.</p>
+      <button class="btn danger" id="clear">Delete all memories</button>
+    </div>
+  </section>
+</main>
+<footer>Stored only on this device. Nothing is sent anywhere.</footer>
+<script src="storage.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
