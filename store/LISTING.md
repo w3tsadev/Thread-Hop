@@ -10,28 +10,25 @@ Fill these into the developer dashboard. Check each item against Google's curren
   Keep one private memory for all your AI chats. Save facts once and insert them wherever you chat. No account, no server.
 
 ## Detailed description
-Thread Hop keeps one private memory you can bring to any AI chat.
+Thread Hop keeps a private list of notes ("memories") on your device and lets you insert them into supported AI chat websites. No account, no server, no tracking, and nothing leaves your device.
 
-Tired of re-explaining who you are, what you work on and how you like answers? Save it once, then insert only what you need with one click, on any supported site.
+Free and open source (MIT). Built for Manifest V3.
 
-WHAT YOU CAN DO
-- Save facts, preferences and project notes in a simple list on your device.
-- Organize them in folders, including folders inside folders, such as "Work / Client X".
-- Pick exactly which memories to insert, or tick a whole folder to insert a project.
-- Save text you typed in a chat box with one click, into the folder you choose.
-- Import memories from another AI by selecting its memory text on the page or pasting it.
-- Back up and restore with a JSON export.
-- Light and dark themes.
+FEATURES
+• Save memories by hand, from a chat box, from a text selection, or by importing text.
+• Folders, including folders inside folders, for projects such as "Work / Client X".
+• A picker to insert chosen memories, or a whole folder, in one click.
+• Optional auto-capture of facts from messages you send (off by default).
+• JSON export and import, light and dark themes.
 
-PRIVATE BY DESIGN
-- Everything is stored on your device. There is no account, no server and no analytics.
-- Nothing is sent anywhere unless you insert memories into a chat yourself.
-- Optional auto-capture (off by default) can save facts from messages you send. It uses simple pattern matching, not AI, and you can review and delete anything it saves.
+COMPATIBILITY
+Works on supported AI chat websites where the extension is enabled. Site names are used only to indicate compatibility. Thread Hop is an independent project and is not affiliated with, endorsed by, or sponsored by any AI chat provider.
 
-WORKS WITH
-ChatGPT, Claude, Gemini, Perplexity and Microsoft Copilot. [Add DeepSeek, Z.ai and Qwen only after testing each one.]
+PRIVACY
+Memories are stored locally in your browser's extension storage. The extension makes no network requests, has no analytics, and loads no remote code. For full details, see our privacy policy: https://w3tsadev.github.io/Thread-Hop/store/
 
-Thread Hop is an independent tool and is not affiliated with, endorsed by or sponsored by any of these services. Names are used only to say which sites it works with.
+SUPPORT
+Report issues or request features on GitHub: https://github.com/w3tsadev/Thread-Hop/issues
 
 ## Single purpose statement
 Store notes the user writes and insert them into the chat box of supported AI websites.
