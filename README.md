@@ -27,7 +27,6 @@ Memories are stored in your browser's local extension storage. The extension mak
 | --- | --- |
 | `extension/` | The extension itself (this is what gets loaded or zipped) |
 | `store/` | Chrome Web Store listing text, privacy policy, checklist, icon generator |
-| `test/` | A small test page used during development |
 
 ## Contributing
 Contributions are welcome, especially fixes when a chat site changes its page. See [CONTRIBUTING.md](CONTRIBUTING.md).
